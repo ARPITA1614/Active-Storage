@@ -1,0 +1,34 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @post %>
+
+<!-- Image -->
+<% if @post.image.attached? %>
+  <p>
+    <%= image_tag @post.image %>
+  </p>
+<% end %>
+
+<!-- Videos -->
+<% @post.videos.each do |video| %>
+  <p>
+    <video width="320" height="240" controls>
+      <source src="<%= url_for(video) %>" type="<%= video.content_type %>">
+      Your browser does not support the video tag.
+    </video>
+  </p>
+<% end %>
+
+<!-- Documents -->
+<% @post.documents.each do |doc| %>
+  <p>
+    <%= link_to doc.filename.to_s, url_for(doc), target: "_blank" %>
+  </p>
+<% end %>
+
+<div>
+  <%= link_to "Edit this post", edit_post_path(@post) %> |
+  <%= link_to "Back to posts", posts_path %>
+
+  <%= button_to "Destroy this post", @post, method: :delete %>
+</div>
